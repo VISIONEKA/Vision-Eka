@@ -29,13 +29,13 @@
     (function () {
       function fixImg(img) {
         var src = img.getAttribute('src');
-        if (src && src.indexOf('raw.githubusercontent.com') !== -1) img.setAttribute('src', window.fastImg(src));
+        if (src && src.indexOf('raw.githubusercontent.com') !== -1) { var ns = window.fastImg(src); if (ns !== src) img.setAttribute('src', ns); }
         if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
       }
       function fixStyle(el) {
         var st = el.getAttribute('style');
         if (st && st.indexOf('raw.githubusercontent.com') !== -1) {
-          el.setAttribute('style', st.replace(/https?:\/\/raw\.githubusercontent\.com\/[^'")\s]+/g, function (u) { return window.fastImg(u); }));
+          var nst = st.replace(/https?:\/\/raw\.githubusercontent\.com\/[^'")\s]+/g, function (u) { return window.fastImg(u); }); if (nst !== st) el.setAttribute('style', nst);
         }
       }
       function scan(node) {
